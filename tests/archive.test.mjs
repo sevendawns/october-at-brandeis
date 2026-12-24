@@ -47,6 +47,24 @@ test('pack, split across chunks, extract and rebuild without changes',async t=>{
   await writeFile(pack,data)
   await assert.rejects(verify(pack,index),/world.json/)
 })
+test('many slices share a bounded reader without retaining stream listeners',async t=>{
+  const {dir,input,spec}=await fixture(t)
+  const keys=Array.from({length:24},(_,i)=>'tile-'+i+'.bin')
+  for(const [i,key] of keys.entries()) await writeFile(join(input,key),Buffer.alloc(3+i,i))
+  const pack=join(dir,'tiles.pak')
+  const index=indexPack(await assemble(input,pack,keys,spec.file))
+  const output=join(dir,'tiles')
+  const warnings=[]
+  function collect(warning) {
+    if(warning.name==='MaxListenersExceededWarning')warnings.push(warning.name)
+  }
+  process.on('warning',collect)
+  try {await unpack(pack,index,output)}
+  finally {process.off('warning',collect)}
+  assert.deepEqual(warnings,[])
+  for(const key of keys)assert.deepEqual(await readFile(join(output,key)),await readFile(join(input,key)))
+})
+
 test('local install, partial HTTP resume, ignored Range, interrupted input and corrupt data',async t=>{
   const {dir,index,pack,data}=await fixture(t)
   const d=join(dir,'local.pak')

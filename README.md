@@ -33,7 +33,7 @@ Give the first view time to settle. Click in the scene for sound. Try **T** for 
 
 | ![Usen Castle and its round towers](docs/media/castle.jpg) | ![The door to Cholmondeley’s](docs/media/coffee.jpg) |
 | --- | --- |
-| **Usen Castle** · A part of the hill lost in the 2017 changes. | **Chum’s** · A door is a useful way to check the scale of a wall. |
+| **Usen Castle** · The connected complex before the 2017 changes. | **Chum’s** · A door is a useful way to check the scale of a wall. |
 | ![Maples and afternoon light along a campus path](docs/media/walkway.jpg) | ![Steps, lawn and bicycles outside the science center](docs/media/science.jpg) |
 | **Chapel Pond** · Watch the long shadows cross the path. | **Science Center** · Try climbing the steps and looking back. |
 | ![Two lines of illuminated street lamps in the snow](docs/media/lights.jpg) | ![Silver lights in the bare branches near the pond](docs/media/silver.jpg) |

@@ -28,7 +28,7 @@ The Node host, pack installer, Windows wrapper, portable authoring tools, worksh
 
 ## What the paired views showed
 
-The same gallery script visited the baseline and the isolated candidate at **1600 × 900**, high quality, without interface overlays. It recorded eleven October views and five winter views. Cameras matched. The two simulations ran independently. The table reports mean absolute RGB channel difference on an 8-bit scale, after JPEG capture. It cannot measure historical accuracy.
+The same gallery script visited the baseline and the isolated candidate at **1600 × 900**, high quality, without interface overlays. It recorded eleven October views and five winter views. Cameras matched. The two simulations ran independently. The table reports mean absolute RGB channel difference on an 8-bit scale, from lossless PNG captures. It cannot measure historical accuracy.
 
 | October camera | Mean | December camera | Mean |
 | --- | ---: | --- | ---: |
