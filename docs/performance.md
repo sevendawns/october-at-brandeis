@@ -61,7 +61,24 @@ For the restricted route above, set `$env:WALK_OFFLINE = '1'` in PowerShell or `
 
 For a camera comparison run [gallery.mjs](../qa/gallery.mjs) in each matching checkout, saving separate results. The default uses 16 cameras at 1600 × 900. With NumPy and Pillow installed, run `python qa/compare.py results/before results/after`. The comparator checks the shot keys, poses and seasons before computing color differences. Review both images as well. Clouds, wind, water and temporal sampling have their own clocks.
 
-`node qa/gallery.mjs --publish-size` saves larger stills and a map view. For the short film use `node qa/record.mjs` with the pack installed, then `python qa/tour.py results` with FFmpeg on PATH. Give the encoder a fresh output folder from the capture. The film uses eight real-time takes with cuts, a trimmed start and a crossfade between two existing score excerpts. Recording and playback add their own cadence. Never infer performance from the film.
+`node qa/gallery.mjs --publish-size` saves larger stills and a map view.
+
+## Recording a moving camera
+
+A smooth walk can make a jerky recording. In the first cut, the VP9 recorder produced uneven timestamps even while the renderer was drawing several frames between exposures. Converting that file to a constant frame rate held a few images too long. Look at the path past the pond or the edge of the library during a turn.
+
+The [release film](https://github.com/sevendawns/october-at-brandeis/releases/download/v1.0.0-rc.1/october-at-brandeis-tour.mp4) uses eight fresh takes from the running player. The optional [camera recorder](../qa/camera60.mjs) on the main branch samples the original path at 1/60-second steps. It waits for an actual rendered frame per exposure and checks its position and angles against the path. The world clock, snow, water and foliage continue in real time. Chunks stay in memory until the end of each short shot so that writing to disk cannot stall the camera. There is no frame interpolation. The edit uses cuts and a crossfade between excerpts of the two existing scores.
+
+With the pack and automation client installed, run these commands from the project root. Use a fresh output directory. The default is `results/`. If you set `WALK_RESULTS`, pass the same directory to Python.
+
+```sh
+node qa/record.mjs --camera60
+python qa/tour.py results
+```
+
+Use a browser with hardware H.264 encoding at 1080p60, plus Python, FFmpeg with libx264 and ffprobe. The encoder checks frame order and the final count. A completed run has 3,036 frames over 50.6 seconds. To test one shot, try `node qa/record.mjs --camera60 stone` in a separate output directory. The film assembler requires all eight shots. Omit `--camera60` to use the original 30 fps VP9 capture path, which also works in the tagged checkout.
+
+The presentation timestamps in a film measure the edit. For capture delays, compare the browser timestamps in `takes.json` with each scheduled exposure. To measure the player, use the walk protocol above with recording disabled.
 
 ## When to test more
 

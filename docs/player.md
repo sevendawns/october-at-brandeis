@@ -6,7 +6,7 @@
 
 ## Choose a player
 
-Choose **one** player asset from release `v1.0.0-rc.1`. The Windows and browser builds both include the pack and notices. A GitHub-generated source archive contains the code and small study only.
+Choose **one** player asset from [release v1.0.0-rc.1](https://github.com/sevendawns/october-at-brandeis/releases/tag/v1.0.0-rc.1). The Windows and browser builds both include the pack and notices. A GitHub-generated source archive contains the code and small study only.
 
 - **Windows x64.** Extract **all** to a local folder. Keep `Runtime`, `Notices` and `October at Brandeis.exe` together. Launch the top-level executable. The app opens a window, starts the server on your machine and shuts it down when the window closes. It keeps its app data under `%LOCALAPPDATA%\OctoberAtBrandeis`.
 - **Browser.** Use [Node.js](https://nodejs.org/) 22.14 or newer and a desktop browser with hardware WebGL 2. Start a terminal in the extracted folder containing `Start Here.txt`. Run `node tools/serve.mjs --open`. Windows also has `Start Walk.cmd`. On macOS or Linux, `sh "Start Walk.command"` runs the same command. If automatic opening fails, paste the printed loopback URL into a browser. Keep the terminal open. Ctrl+C stops the server.

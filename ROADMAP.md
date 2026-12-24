@@ -2,11 +2,11 @@
 
 The first responsibility is to keep a particular campus and date playable. The following items are proposals, with no promised schedule.
 
-## Before a public release
+## During the release candidate
 
-- Obtain a maintainer decision on the [open rights questions](THIRD-PARTY-NOTICES.md). Confirm that the rights contact process is available and every release asset has the right notices.
+- Track the [open rights questions](THIRD-PARTY-NOTICES.md). Review [requests for corrections and credits](https://github.com/sevendawns/october-at-brandeis/issues/new/choose) against the exact version and viewpoint involved.
 - Have someone unfamiliar with the project open the Windows ZIP and follow the source instructions. Record the first point where they need help.
-- Compare the release checksums, verify the Git tag, test the actual hosted pack URL once a release exists and keep the previous matching code and pack together.
+- Keep the tag, pack and checksums together. Before changing the installer, repeat a fresh download and a resumed download from the published release.
 
 ## Good first investigations
 

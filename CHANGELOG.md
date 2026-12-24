@@ -1,6 +1,11 @@
 # Changes
 
-## 1.0.0-rc.1 · Local release candidate
+## On main since the release tag
+
+- Link directly to the player downloads and checksum list from both languages.
+- Add an optional 60 fps camera recorder for the release film. The playable builds and campus pack are unchanged.
+
+## [1.0.0-rc.1](https://github.com/sevendawns/october-at-brandeis/releases/tag/v1.0.0-rc.1) · 24 December 2026
 
 First independent source distribution of **October at Brandeis**. The historical date in the scene is separate from the software version.
 

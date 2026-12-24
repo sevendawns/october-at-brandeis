@@ -1,6 +1,7 @@
 // Record actual canvas frames. Do not advance simulation time by hand.
 // Each shot gets its own video, so scene setup and the transitions are not timings.
 import {visit, pose, season, pause, record, output} from './browser.mjs'
+import {prepareCamera, recordCamera} from './camera60.mjs'
 import {poseAt} from '../web/itinerary.js'
 import {open, mkdir} from 'node:fs/promises'
 import {join} from 'node:path'
@@ -21,7 +22,13 @@ const shore = [
   [5.8,-16.72,22.47,131.3,11.5], [7.65,-14.66,21.58,132.2,15.3],
   [10.5,-14.66,21.58,132.2,15.3]
 ]
-const {page, meta, close} = await visit({search:'?clean&lang=en'})
+const camera60 = process.argv.includes('--camera60')
+const selected = process.argv.slice(2).filter(x=>x!=='--camera60')
+if(selected.some(name=>!clips.some(([key])=>key===name)))throw Error('Unknown shot')
+const {page, meta, close} = await visit({
+  search:'?clean&lang=en',
+  before:camera60 ? page=>page.addInitScript(prepareCamera) : undefined
+})
 let out
 const takes=[]
 try {
@@ -30,15 +37,30 @@ try {
     await out.writeFile(Buffer.from(chunk,'base64'))
   })
   for(const [index, [name,start,seconds,night]] of clips.entries()) {
-    if(process.argv[2] && process.argv[2] !== name)continue
+    if(selected.length && !selected.includes(name))continue
     await season(page,night)
     const route = name==='shore' ? shore : await page.evaluate(async n=>
       (await fetch('assets/routes/'+n+'.json')).json(),name)
     await pose(page,poseAt(route,start))
     await pause(page,900)
-    const file = String(index+1).padStart(2,'0')+'-'+name+'.webm'
+    const file = String(index+1).padStart(2,'0')+'-'+name+(camera60?'.h264':'.webm')
     out = await open(join(output,file),'w')
     try {
+      if(camera60) {
+        const trim = index === 0 ? 0.9 : 0.06
+        const duration = index === 0 ? 5 : name === 'shore' ? 9.1 : seconds
+        const count = Math.round(duration*60)
+        const take = await page.evaluate(recordCamera,{route,start,trim,count})
+        assert.equal(take.camFrames.length,count)
+        for(const [i,shot] of take.camFrames.entries()) {
+          const expected = poseAt(route,start+(trim+i/60))
+          assert.ok(shot.every((value,j)=>Math.abs(value-expected[j])<1e-6),'Camera pose changed')
+        }
+        const maxLag = Math.max(...take.stamps.map((ms,i)=>ms-1000*(trim+i/60)))
+        console.log(file,count+' frames, peak capture delay '+maxLag.toFixed(1)+' ms')
+        takes.push({file,night,start,seconds:duration,...take})
+        continue
+      }
       const take=await page.evaluate(async ({route,start,seconds})=>{
         const {state, renderer, stop, frames}=campus
         const stream=renderer.domElement.captureStream(30)

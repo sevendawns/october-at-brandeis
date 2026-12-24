@@ -6,6 +6,8 @@ Waltham, Massachusetts · WebGL 2 · English / [简体中文](README.zh-CN.md)
 
 ![Across Chapel Pond on an October afternoon. The trees and the chapel meet again in the water.](docs/media/cover.jpg)
 
+**[Download for Windows](https://github.com/sevendawns/october-at-brandeis/releases/download/v1.0.0-rc.1/october-at-brandeis-1.0.0-rc.1-windows-x64.zip)** · [Browser ZIP](https://github.com/sevendawns/october-at-brandeis/releases/download/v1.0.0-rc.1/october-at-brandeis-1.0.0-rc.1-web.zip) · [Download the 1080p60 film](https://github.com/sevendawns/october-at-brandeis/releases/download/v1.0.0-rc.1/october-at-brandeis-tour.mp4) · [Release notes](https://github.com/sevendawns/october-at-brandeis/releases/tag/v1.0.0-rc.1)
+
 A campus changes one path at a time. Someone who knew Brandeis in 2016 might remember the climb to the Castle, the little wooden canopy above the door to Chum’s, or the way the brick paths went dark under the trees. Some of those walks are impossible today.
 
 Start at the university sign. Take the long way up the hill. You can stop at any point, leave the guided walk, or stay by the pond until you feel like seeing the place in snow.
@@ -16,14 +18,16 @@ Independent, unofficial and noncommercial. Brandeis University has no affiliatio
 
 ## Start walking
 
-Open **Releases → v1.0.0-rc.1 → Assets** and choose **one** route. Both player ZIPs contain the whole campus. They run locally and work offline after extraction. Keep the files together.
+Open [**v1.0.0-rc.1 → Assets**](https://github.com/sevendawns/october-at-brandeis/releases/tag/v1.0.0-rc.1) and choose **one** route. Both player ZIPs contain the whole campus. They run locally and work offline after extraction. Keep the files together.
 
 | I want to… | Get | First step |
 | --- | --- | --- |
-| Play on Windows x64 | `october-at-brandeis-1.0.0-rc.1-windows-x64.zip` · 1.16 GiB | Extract all, then open **October at Brandeis.exe**. Includes a browser engine. |
-| Use my desktop browser | `october-at-brandeis-1.0.0-rc.1-web.zip` · 1.01 GiB | Install [Node.js](https://nodejs.org/) 22.14+ and run `node tools/serve.mjs --open` in the extracted folder. |
-| Look around first | `october-at-brandeis-tour.mp4` · 51 seconds | A 1080p tour cut from the running player, with excerpts from the two scores. |
-| Work on the source | Clone this repository or extract the source ZIP | See [source setup](#run-from-source). The campus is a separate download. |
+| Play on Windows x64 | [`october-at-brandeis-1.0.0-rc.1-windows-x64.zip`](https://github.com/sevendawns/october-at-brandeis/releases/download/v1.0.0-rc.1/october-at-brandeis-1.0.0-rc.1-windows-x64.zip) · 1.16 GiB | Extract all, then open **October at Brandeis.exe**. Includes a browser engine. |
+| Use my desktop browser | [`october-at-brandeis-1.0.0-rc.1-web.zip`](https://github.com/sevendawns/october-at-brandeis/releases/download/v1.0.0-rc.1/october-at-brandeis-1.0.0-rc.1-web.zip) · 1.01 GiB | Install [Node.js](https://nodejs.org/) 22.14+ and run `node tools/serve.mjs --open` in the extracted folder. |
+| Look around first | [`october-at-brandeis-tour.mp4`](https://github.com/sevendawns/october-at-brandeis/releases/download/v1.0.0-rc.1/october-at-brandeis-tour.mp4) · 51 seconds | A 1080p60 tour with excerpts from both scores. About 159 MiB. |
+| Work on the source | Clone this repository or extract the [source ZIP](https://github.com/sevendawns/october-at-brandeis/releases/download/v1.0.0-rc.1/october-at-brandeis-1.0.0-rc.1-source.zip) | See [source setup](#run-from-source). The campus is a separate download. |
+
+[SHA-256 checksums](https://github.com/sevendawns/october-at-brandeis/releases/download/v1.0.0-rc.1/SHA256SUMS.txt) · [How to verify a download](docs/player.md#check-a-download) · [Report an issue](https://github.com/sevendawns/october-at-brandeis/issues/new/choose)
 
 Give the first view time to settle. Click in the scene for sound. Try **T** for a guided walk and **M** for the map. Settings switches between English and Chinese in place. No account, external tile service, Python or Blender is needed to play.
 
@@ -61,9 +65,11 @@ The map follows your position and offers 32 jumps. On a controller, press a butt
 
 ## Run from source
 
-The player uses Node’s built-in modules and a local copy of Three.js. Use Node 24 if available. In a clone from the public release repository, run the following from the project root.
+The player uses Node’s built-in modules and a local copy of Three.js. Use Node 24 if available. The commands below fetch the [1.31 GiB campus pack](https://github.com/sevendawns/october-at-brandeis/releases/download/v1.0.0-rc.1/october-campus-85.1.pak) and check it against the source index.
 
 ```sh
+git clone https://github.com/sevendawns/october-at-brandeis.git
+cd october-at-brandeis
 npm run assets
 npm run verify
 npm start

@@ -6,6 +6,8 @@
 
 ![十月的 Chapel Pond，池边石墙绕向对岸，教堂和红叶倒映在水里](docs/media/cover.jpg)
 
+**[下载 Windows 版](https://github.com/sevendawns/october-at-brandeis/releases/download/v1.0.0-rc.1/october-at-brandeis-1.0.0-rc.1-windows-x64.zip)** · [下载浏览器版](https://github.com/sevendawns/october-at-brandeis/releases/download/v1.0.0-rc.1/october-at-brandeis-1.0.0-rc.1-web.zip) · [下载实机短片 · 1080p60](https://github.com/sevendawns/october-at-brandeis/releases/download/v1.0.0-rc.1/october-at-brandeis-tour.mp4) · [发行说明](https://github.com/sevendawns/october-at-brandeis/releases/tag/v1.0.0-rc.1)
+
 有些地方，得走上一段路才会想起来。去城堡的坡有多陡，Chum’s 门前的木檐有多低，下午四点，从三教堂那边走过来，哪一段路已经罩在树荫里。
 
 这次漫游从学园石出发。你可以跟着路线走，也可以在任何一个路口拐弯。走到湖边，试试在原地把十月切换到十二月。水边的那棵树上，灯已经亮了。
@@ -16,14 +18,16 @@
 
 ## 开始漫游
 
-在 **Releases → v1.0.0-rc.1 → Assets** 中选一种方式即可。两份玩家压缩包都已包含完整的校园数据。请先完整解压，再从本地启动，之后可以离线游玩。
+在 [**v1.0.0-rc.1 → Assets**](https://github.com/sevendawns/october-at-brandeis/releases/tag/v1.0.0-rc.1) 中选一种方式即可。两份玩家压缩包都已包含完整的校园数据。请先完整解压，再从本地启动，之后可以离线游玩。
 
 | 适合谁 | 下载文件 | 打开方法 |
 | --- | --- | --- |
-| 想在 Windows 上直接走走 | `october-at-brandeis-1.0.0-rc.1-windows-x64.zip`，约 1.16 GiB | 完整解压，双击 **October at Brandeis.exe**。已内置浏览器引擎。 |
-| 想用自己的桌面浏览器 | `october-at-brandeis-1.0.0-rc.1-web.zip`，约 1.01 GiB | 安装 [Node.js](https://nodejs.org/) 22.14 或更新版本，在解压目录运行 `node tools/serve.mjs --open`。 |
-| 想先看看实机画面 | `october-at-brandeis-tour.mp4`，约 51 秒 | 1080p 实机剪辑，配以两季的原有音乐片段。 |
-| 想读源码、改场景 | 克隆本仓库，或下载源码 ZIP | 按下文的[源码运行步骤](#从源码运行)另行安装校园资源。 |
+| 想在 Windows 上直接走走 | [`october-at-brandeis-1.0.0-rc.1-windows-x64.zip`](https://github.com/sevendawns/october-at-brandeis/releases/download/v1.0.0-rc.1/october-at-brandeis-1.0.0-rc.1-windows-x64.zip)，约 1.16 GiB | 完整解压，双击 **October at Brandeis.exe**。已内置浏览器引擎。 |
+| 想用自己的桌面浏览器 | [`october-at-brandeis-1.0.0-rc.1-web.zip`](https://github.com/sevendawns/october-at-brandeis/releases/download/v1.0.0-rc.1/october-at-brandeis-1.0.0-rc.1-web.zip)，约 1.01 GiB | 安装 [Node.js](https://nodejs.org/) 22.14 或更新版本，在解压目录运行 `node tools/serve.mjs --open`。 |
+| 想先看看实机画面 | [`october-at-brandeis-tour.mp4`](https://github.com/sevendawns/october-at-brandeis/releases/download/v1.0.0-rc.1/october-at-brandeis-tour.mp4)，约 51 秒 | 1080p、60 帧/秒，约 159 MiB。保留两季配乐片段。 |
+| 想读源码、改场景 | 克隆本仓库，或下载[源码 ZIP](https://github.com/sevendawns/october-at-brandeis/releases/download/v1.0.0-rc.1/october-at-brandeis-1.0.0-rc.1-source.zip) | 按下文的[源码运行步骤](#从源码运行)另行安装校园资源。 |
+
+[SHA-256 校验表](https://github.com/sevendawns/october-at-brandeis/releases/download/v1.0.0-rc.1/SHA256SUMS.txt) · [如何核对文件](docs/player.md#check-a-download) · [问题反馈](https://github.com/sevendawns/october-at-brandeis/issues/new/choose)
 
 第一次进入需要准备地形、建筑和光照。出现画面后单击开启声音。按 **T** 自动漫游，按 **M** 打开地图。设置中可以随时切换中文和英文，所在位置会保留。游玩无需注册账号，也无需安装 Python、Blender 或 GIS 工具。
 
@@ -61,9 +65,11 @@
 
 ## 从源码运行
 
-播放器只依赖 Node 内置模块和仓库里的 Three.js。推荐 Node 24。通过 GitHub 克隆正式发布仓库后，在根目录运行以下命令。
+播放器只依赖 Node 内置模块和仓库里的 Three.js。推荐 Node 24。完整校园需要另取 [1.31 GiB 资源包](https://github.com/sevendawns/october-at-brandeis/releases/download/v1.0.0-rc.1/october-campus-85.1.pak)，下面的命令会自动下载并校验。
 
 ```sh
+git clone https://github.com/sevendawns/october-at-brandeis.git
+cd october-at-brandeis
 npm run assets
 npm run verify
 npm start

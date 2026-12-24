@@ -6,7 +6,7 @@ The player requests ordinary URLs such as `assets/scene.json`. The server reads 
 
 ## Get the matching campus
 
-Run commands at the root of a source checkout. Use Node 22.14+ with npm. The installer has no package dependencies. The lock for this release expects **october-campus-85.1.pak** in `content/`.
+Run commands at the root of a source checkout. Use Node 22.14+ with npm. The installer has no package dependencies. The lock for this release expects [**october-campus-85.1.pak**](https://github.com/sevendawns/october-at-brandeis/releases/download/v1.0.0-rc.1/october-campus-85.1.pak) in `content/`.
 
 | Property | Value |
 | --- | --- |
