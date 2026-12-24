@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#16251f">
+<link rel="icon" href="leaf.svg">
+<title>October at Brandeis · 2016</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="atlas.css">
+<script type="importmap">{"imports":{"three":"./vendor/build/three.module.min.js","three/addons/":"./vendor/"}}</script>
+</head>
+<body>
+<main id="scene"></main>
+<div id="loading"><div><p class="kicker">WALTHAM &nbsp; / &nbsp; MASSACHUSETTS</p><h1><span>October</span> <i>at Brandeis</i></h1><div id="progress"><i></i></div><p id="status" role="status">正在准备地形</p><p class="independent">独立历史复原 · 非校方作品</p></div></div>
+<div id="ui">
+<header><div><p class="kicker" id="placeContext">SOUTH STREET · MAIN ENTRANCE</p><h2 id="place">Brandeis University</h2></div>
+<div id="toolbar"><button id="go" title="自动漫游 T">自动漫游</button><button id="atlasOpen" aria-label="校园地图" title="校园地图 M"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3z M9 2v17 M15 5v17"/></svg>地图</button><button id="locate" aria-expanded="false" aria-controls="places">地标</button><button id="audioKey" aria-pressed="false" aria-label="打开声音" title="打开声音"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="sounding" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="hushed" d="m16 10 5 5m0-5-5 5"/></svg></button><button id="settings" aria-expanded="false" aria-controls="prefs" aria-label="漫游设置" title="漫游设置"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h11m4 0h3M3 17h4m4 0h10"/><circle cx="16" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button></div></header>
+<aside id="places" hidden><p class="kicker">MAJOR LANDMARKS</p><div id="list"></div></aside>
+<aside id="prefs" hidden aria-label="漫游设置">
+<div class="shortcuts"><button id="brisk" aria-label="快走保持" aria-keyshortcuts="Q" aria-pressed="false" title="保持快走 Q"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 6 6 6-6 6M13 6l6 6-6 6"/></svg><span>快走保持</span></button><button id="season" aria-label="光明夜" aria-keyshortcuts="L" aria-pressed="false" title="进入光明夜 L"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="crescent"><path d="M20.8 14.5a9.1 9.1 0 0 1-11.3-11.4 9.1 9.1 0 1 0 11.3 11.4Z"/><path d="M16.5 2.8v6M13.5 5.8h6"/></g><g class="daylight"><circle cx="12" cy="12" r="4"/><path d="M12 1.5v3m0 15v3M1.5 12h3m15 0h3M4.6 4.6l2 2m10.8 10.8 2 2m0-14.8-2 2M6.6 17.4l-2 2"/></g></svg><span>光明夜</span></button></div>
+<div class="pref"><span>画质</span><button id="quality">高画质</button></div><label class="pref">步速<select id="pace"><option value="quiet">从容 · 原速</option><option value="walk">轻快</option><option value="cross">赶路</option></select></label><label class="pref">键鼠步行起伏<input type="checkbox" id="bob"></label>
+<details id="padConfig">
+ <summary>手柄 <small id="padStatus" role="status">轻按手柄任意键连接</small></summary>
+ <label class="pref">转向<select id="padRate"><option value="36">慢速</option><option value="58" selected>柔和</option><option value="88">灵敏</option><option value="0">分段 · 30°</option></select></label>
+ <label class="pref">摇杆死区<select id="padZone"><option value="0.13">小 · 13%</option><option value="0.19" selected>标准 · 19%</option><option value="0.26">大 · 26%</option><option value="0.34">最大 · 34%</option></select></label>
+ <div id="padMeter" hidden aria-label="摇杆偏移量，松手后圆点应落在内圈">
+  <div>左<i></i><span>0%</span></div><div>右<i></i><span>0%</span></div>
+ </div>
+ <div class="padGuide">
+  <p>左摇杆行走，右摇杆环视。按下右摇杆回到水平视角。手柄行走时关闭镜头起伏。</p>
+  <p>RT / R2 快走，按下左摇杆切换保持。<br>LB / L1 自动漫游，RB / R1 声音。<br>Y / △ 地图，X / □ 地标，菜单键设置。<br>方向键选择和调整，A / × 确认，B / ○ 返回。<br>视图键隐藏或恢复界面。</p>
+  <p>松手时圆点应留在内圈，若漂移可调大死区。重连时松开按键，让两个摇杆回到中央。</p>
+ </div>
+</details>
+<div class="mixer"><div class="song"><i>沿西岸回去</i> <span>THE WEST STEPS</span></div>
+<label>配乐<input id="bgm" type="range" min="0" max="100" value="48"><output>48</output></label>
+<label>环境<input id="ambience" type="range" min="0" max="100" value="78"><output>78</output></label>
+<label>脚步<input id="feet" type="range" min="0" max="100" value="50"><output>50</output></label>
+<label>整点钟声<input type="checkbox" id="bells" checked></label>
+<small id="audioNote" role="status"></small>
+<details hidden><summary>声音来源</summary><p>原创配乐 <span id="musicTitle">《沿西岸回去》</span></p><p>钢琴、大提琴与单簧管。冬夜另有合成玻璃泛音。</p><p>钢琴单音 Alexander Holm · <a href="https://github.com/Tonejs/audio/blob/master/salamander/README" target="_blank" rel="noreferrer">Salamander Grand Piano</a> · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noreferrer">CC BY 3.0</a> · 转调、滤波与混音。</p><p>管弦乐器 Versilian Studios · <a href="https://github.com/sgossner/VSCO-2-CE" target="_blank" rel="noreferrer">VSCO 2 CE</a> · CC0。</p><p>脚步取自 Joseph Sardin 的 <a href="https://bigsoundbank.com/search?q=footsteps" target="_blank" rel="noreferrer">BigSoundBank</a> · CC0，含<a href="https://bigsoundbank.com/footstep-in-the-snow-2-s2890.html" target="_blank" rel="noreferrer">新雪</a>和<a href="https://bigsoundbank.com/steps-in-the-snow-3-s3363.html" target="_blank" rel="noreferrer">压实雪</a>录音，重新剪辑与混音。交谈声含 stephan 的<a href="https://commons.wikimedia.org/wiki/File:Restaurant_ambience.ogg" target="_blank" rel="noreferrer">公共领域环境录音</a>。钟声为氛围创作。均非校园当年录音。</p></details></div><button id="reset" hidden>回到池边　R</button><div class="pref locale"><span>语言</span><button id="language" type="button">English</button></div>
+<button id="fullscreen">全屏　F</button><button id="hide">隐藏界面　H</button><small>按 Esc 释放鼠标，按 H 恢复界面</small></aside>
+<p id="seasonNote" role="status" aria-live="polite" hidden></p>
+<p id="padNotice" role="status" hidden></p>
+<footer><span id="dateLine">24 OCT 2016 &nbsp; · &nbsp; 4 PM</span>
+ <div id="tips"><b>W A S D</b> 行走　拖动环视　<b>Shift</b> 快走 · 长按 3 秒保持　<b id="lockKey">Q</b> 切换　<b>M</b> 地图　<b>L</b> 日夜　<b>H</b> 隐藏</div>
+ <div id="padTips"><span class="padWalk">左摇杆行走　右摇杆环视　<b>RT</b> 快走　<b id="padLock">L3</b> 保持　<b>LB</b> <span id="padTour">自动漫游</span>　<b>Y</b> 地图　<b>X</b> 地标　<b>☰</b> 设置</span><span class="padMenu">上下选择　左右调整　<b>A</b> 确认　<b>B</b> 返回</span></div>
+</footer>
+<button id="pocket" aria-label="展开校园地图" title="打开地图 M　收起小地图 N" hidden>
+ <span id="miniPlate"></span><span class="compass">N</span><span id="miniArrow" class="needle"></span><span id="miniName"></span>
+</button>
+</div>
+<dialog id="atlas" aria-labelledby="atlasTitle">
+ <section id="atlasNav">
+  <div class="atlasHeading"><p>BRANDEIS UNIVERSITY</p><h2 id="atlasTitle">校园地图 <i>October ’16</i></h2></div>
+  <label id="findPlace"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="find" type="search" placeholder="搜索主要地标 · 中英文" aria-label="搜索地标" autocomplete="off" spellcheck="false"></label>
+  <div class="atlasIndex"><span id="matchCount"></span><span>直线距离</span></div>
+  <div id="atlasResults" aria-label="可跳转的地标"></div>
+  <button id="pinMini" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 12h9v9"/></svg>行走时显示小地图 <kbd>N</kbd></button>
+ </section>
+ <section id="paper" aria-label="校园地标图。拖动平移，滚轮缩放，点击地标前往" tabindex="0">
+  <img alt="" draggable="false" id="plate">
+  <div id="markers"></div><div id="you" class="needle"></div>
+  <div id="north" class="compass">N</div>
+  <div id="where"><i></i><span id="bearing"></span></div>
+  <div class="mapTools"><button title="回到当前位置" aria-label="回到当前位置" id="follow"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M2 12h3m14 0h3M12 2v3m0 14v3"/></svg></button><button id="overview" title="查看全校" aria-label="查看全校">全校</button>
+   <button id="larger" aria-label="放大">+</button><button id="smaller" aria-label="缩小">−</button></div>
+  <div id="ruler"></div>
+  <span id="atlasHelp">拖动平移　滚轮缩放　点击地标前往</span>
+ </section>
+ <button id="closeAtlas" aria-label="关闭地图" title="关闭地图 Esc"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+</dialog>
+<script type="module" src="app.js"></script>
+</body></html>

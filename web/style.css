@@ -1,0 +1,109 @@
+*{box-sizing:border-box}body{margin:0;background:#19281e;color:#fff9e9;font:14px system-ui,"Microsoft YaHei",sans-serif;overflow:hidden}canvas,#scene,#loading,#ui{position:fixed;inset:0;width:100%;height:100%}canvas{touch-action:none;display:block;cursor:grab;outline:0}canvas:active{cursor:grabbing}#loading{display:grid;place-items:center;z-index:3;background:#182823;transition:opacity .68s ease;pointer-events:none;text-align:center}#loading.done{opacity:0}h1,h2,p{margin:0}h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400}h1{font-size:clamp(34px,5vw,76px);letter-spacing:-.04em;margin:10px 0 32px}h1 i{color:#e7bf81}h2{font-size:clamp(24px,2.45vw,40px);letter-spacing:-.02em}.kicker,footer>span{font-size:11px;font-weight:600;letter-spacing:.2em}.kicker{margin:0 0 5px;color:#f5e8ce}#status{font-size:12px;color:#ead9bf;letter-spacing:.14em}#progress{height:1px;background:#435149;width:72%;margin:0 auto 17px}#progress i{background:#e6c494;display:block;width:5%;height:100%;transition:width .45s}#ui{display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;padding:clamp(18px,2.6vw,42px);background:linear-gradient(180deg,#11191177,transparent 21%,transparent 86%,#10150e77);text-shadow:0 1px 5px #0007;transition:opacity .33s}#ui.clean{opacity:0;visibility:hidden}header,footer,.pref,#toolbar{display:flex;align-items:center;justify-content:space-between}header{align-items:flex-start}button,aside,label{pointer-events:auto}button{cursor:pointer;font:inherit;font-size:13px;color:inherit;border:0;padding:10px 15px;background:none;transition:background-color .22s}#toolbar,aside{border:1px solid #fff2;background:#17221caa;backdrop-filter:blur(16px);border-radius:8px;box-shadow:0 4px 20px #0001}#toolbar button{display:flex;align-items:center;justify-content:center;min-height:42px;border-radius:6px}button:hover,button:focus-visible{background:#fff2}aside{position:absolute;right:clamp(18px,2.6vw,42px);top:calc(54px + clamp(18px,2.6vw,42px));padding:14px;width:285px;max-height:70vh;overflow:auto}aside .kicker{padding:6px 10px}aside button{display:block;text-align:left;width:100%;border-radius:4px}.pref{padding:10px 14px;border-bottom:1px solid #fff2}.pref button{width:auto;background:#fff1;padding:5px 9px}input{accent-color:#e3bd7c}small{display:block;line-height:1.8;color:#e4e0d4bb;padding:8px 14px}.num{font-size:11px;opacity:.65;margin-right:14px}#tips{font-size:12px;letter-spacing:.02em}#tips b{font-weight:500;font-size:11px;border:1px solid #fff7;border-radius:4px;margin:0 4px;padding:3px 5px}@media(max-width:720px){#tips{display:none}#toolbar button{padding:7px 9px}.kicker{font-size:9px}}
+#prefs{width:min(308px,calc(100vw - 36px));max-height:min(78vh,calc(100dvh - 146px));scrollbar-width:thin}
+#prefs select{background:#304038;color:#fff9e9;border:1px solid #ffffff36;border-radius:5px;padding:4px 9px;font:inherit;pointer-events:auto}
+#ui button:focus-visible{outline:2px solid #ffdc9d;outline-offset:-3px}
+
+#audioKey[aria-pressed=true] .hushed,#audioKey[aria-pressed=false] .sounding{display:none}
+#audioKey[aria-pressed=true]{color:#ffda9a}
+.mixer{padding:10px 14px 12px;border-bottom:1px solid #fff2;margin-bottom:5px}
+.mixer label,.song{display:flex;align-items:center;justify-content:space-between}
+.mixer label{font-size:13px;min-height:30px}
+.mixer input[type=range]{width:54%;margin:0;cursor:pointer}
+.mixer output{font-size:12px;text-align:right;color:#f2e6c9;min-width:2em;font-variant-numeric:tabular-nums}
+.song{color:#f8d99f;line-height:26px;margin-bottom:5px}
+.song i{font-style:normal;letter-spacing:.1em}
+.song span{font:600 9px system-ui;letter-spacing:.16em;text-align:right}
+.song i{white-space:nowrap}
+.winter .song{gap:8px}
+.winter .song span{letter-spacing:.085em;line-height:1.35}
+.mixer small,.mixer details{font-size:11px;line-height:1.6;color:#fff6e4c7;padding:0;margin:5px 0 0}
+.mixer summary{cursor:pointer}
+.mixer p{margin:6px 0}
+.mixer a{color:#f8dda9}
+@media(max-width:600px){#toolbar{order:2}#ui header{flex-direction:column}#ui header>div:first-child{max-width:100%}#place{max-width:87vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#prefs,#places{top:126px;max-height:calc(100dvh - 150px);width:min(calc(100vw - 36px),300px)}#toolbar button{font-size:12px;min-height:36px}}
+
+#toolbar{flex-shrink:0;white-space:nowrap}
+#prefs [hidden],.mixer small:empty{display:none}
+#settings[aria-expanded=true],#locate[aria-expanded=true]{background:#fff2}
+#list [aria-current=location]{color:#ffdfa4;background:#fff1}
+#list [aria-current=location]:hover{background:#fff2}
+#list .hint{font-size:11px;opacity:.76;margin-left:9px}
+.shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:1px 0 5px}
+.shortcuts button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;border-radius:6px;padding:9px 3px;background:#ffffff0d;box-shadow:inset 0 0 0 1px #ffffff24}
+.shortcuts button:hover,.shortcuts button:focus-visible{background:#ffffff21}
+.shortcuts #brisk[aria-pressed=true],#tips #lockKey.on{background:#f4d398;color:#203127;text-shadow:none;border-color:transparent}
+.shortcuts #brisk[aria-pressed=true]:focus-visible{outline:2px solid #203127;outline-offset:-4px}
+header>div:first-child{min-width:0}
+#place{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:720px){#ui header{flex-direction:column;gap:8px}#ui header>div:first-child{max-width:100%}#prefs,#places{top:126px;max-height:calc(100dvh - 150px)}}
+
+/* Same controls and landmarks on both walks. The palette changes only
+   after lighting, reflections and collision are ready for the current eye. */
+#season[aria-pressed=true] .crescent,#season[aria-pressed=false] .daylight{display:none}
+#season[aria-pressed=true]{color:#ffdda0}
+#season[aria-busy=true] svg{animation:lantern 1.12s ease alternate infinite}
+@keyframes lantern{from{opacity:.38}to{opacity:1}}
+#seasonNote{position:fixed;bottom:calc(50px + clamp(18px,2.6vw,42px));left:50%;transform:translateX(-50%);width:max-content;max-width:min(452px,82vw);padding:11px 17px;background:#101b27d9;color:#fff0d7;font-size:13px;letter-spacing:.04em;border:1px solid #ead5af3b;border-radius:7px;box-shadow:0 5px 22px #0002;text-align:center}
+.winter #ui{background:linear-gradient(180deg,#070e1c80,transparent 22%,transparent 84%,#08111c82)}
+.winter #toolbar,.winter aside{background:#0d1b2fbd;border-color:#dce8ff2c}
+.winter #prefs select{background:#1f3048}
+.winter #loading{background:#101c2f}
+.winter #progress{background:#30445f}
+.winter .kicker{color:#ece4d4}
+@media(max-width:960px){#toolbar button{padding-inline:10px}#tips{font-size:11px}}
+@media(max-width:860px){#toolbar button{padding-inline:8px}#tips{display:none}}
+@media(max-width:720px){
+ #toolbar{width:min(316px,100%)}
+ #toolbar button{flex:1;min-width:43px;padding:8px 6px;min-height:40px}
+ #toolbar #go{flex:1.6}
+ #place{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;max-width:calc(100vw - 36px)}
+}
+@media(prefers-reduced-motion:reduce){#season[aria-busy=true] svg{animation:none;opacity:.67}}
+
+#padConfig{border-bottom:1px solid #fff2}
+#padConfig summary{cursor:pointer;padding:10px 14px}
+#padConfig #padStatus{display:inline;margin-left:8px;font-size:11px;color:#eedbb9}
+#padConfig .padGuide{padding:0 14px;color:#fff9ebd9;font-size:12px;line-height:1.68}
+#padConfig p{margin:9px 0 11px}
+#padMeter{display:flex;justify-content:space-around;padding:12px 4px 3px}
+#padMeter>div{display:flex;align-items:center;position:relative;height:42px;font-size:12px;color:#fff1d9;gap:59px;--ring:19%}
+#padMeter>div::before{position:absolute;left:20px;top:0;content:"";width:40px;height:40px;border:1px solid #fff4;border-radius:50%;background:radial-gradient(circle closest-side,#efcf9244 0 var(--ring),#f7dea9c7 var(--ring) calc(var(--ring) + 1px),#16242355 calc(var(--ring) + 1px))}
+#padMeter span{min-width:34px;font-variant-numeric:tabular-nums}
+#padMeter i{position:absolute;top:19px;left:39px;width:4px;height:4px;border-radius:100%;background:white;box-shadow:0 0 4px #110b02}
+#padNotice{position:absolute;left:50%;transform:translateX(-50%);bottom:max(83px,11vh);max-width:90vw;
+ padding:9px 17px;background:#101b20cf;border:1px solid #ffffff24;border-radius:20px;white-space:nowrap;
+ color:#fff4dc;font-size:13px;pointer-events:none}
+#padTips{display:none;font-size:12px;letter-spacing:.02em}
+#padTips b{font-size:11px;font-weight:500;border:1px solid #fff7;border-radius:4px;padding:3px 5px;margin-right:3px}
+#padLock.on{background:#f4d398;color:#203127;text-shadow:none;border-color:transparent}
+.usingPad #tips,.padMenu,.usingPad:is([data-pad-mode="prefs"],[data-pad-mode="places"]) .padWalk{display:none}
+.usingPad #padTips,.usingPad:is([data-pad-mode="prefs"],[data-pad-mode="places"]) .padMenu{display:block}
+.usingPad :is(#places,#prefs,#atlasResults) :is(button,select,summary,input):focus,
+#padConfig summary:focus-visible{outline:2px solid #ffdc9d;outline-offset:-2px;border-radius:5px}
+.usingPad #prefs :is(input,select):focus{outline-offset:3px}
+.usingPad #prefs label:focus-within,.usingPad #places button:focus{background-color:#ffffff16}
+.usingPad #atlas #atlasResults button:focus{outline-color:#a64c24;background:#f2e3cc}
+.usingPad #atlasHelp{font-size:11px;white-space:normal;text-align:center}
+@media(max-width:970px){
+ .usingPad footer{flex-direction:column;align-items:flex-start;gap:10px}
+ #padTips{font-size:11px;line-height:2.1}
+}
+@media(max-width:720px){#padTips b{font-size:10px;padding:1px 3px}#padNotice{font-size:12px;white-space:normal;width:max-content}}
+@media(max-width:980px){.usingPad #atlasHelp{max-width:50%}}
+
+/* Keep the public edition legible at laptop sizes and 150% OS scaling. */
+.independent{font-size:12px;color:#b5c2b8;letter-spacing:.045em;margin-top:26px}
+#prefs .locale{border-top:1px solid #ffffff26;margin-top:9px;padding-top:10px}
+html:lang(en) #prefs{width:min(336px,calc(100vw - 36px))}
+html:lang(en) .song i{display:none}
+html:lang(en) .song span{font-size:10px;text-align:left}
+html:lang(en) #status{letter-spacing:.04em}
+html:lang(en) #tips,html:lang(en) #padTips{letter-spacing:0}
+html:lang(en) #padConfig small{line-height:1.35}
+html:lang(en) #prefs button{white-space:normal}
+html:lang(en) #padConfig .padGuide{line-height:1.5}
+html:lang(en) #atlasHelp{letter-spacing:0}
+@media(max-width:1150px){html:lang(en) #tips,html:lang(en) #padTips{font-size:11px}}
+
+html:lang(en) #atlasTitle{font-size:21px}
+html:lang(en) #atlasTitle i{font-size:18px}

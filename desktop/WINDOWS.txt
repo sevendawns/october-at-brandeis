@@ -1,0 +1,36 @@
+OCTOBER AT BRANDEIS
+An independent walk through Waltham, Massachusetts, in 2016
+
+01   Extract the entire ZIP into a local folder. Keep Runtime beside the launcher.
+02   Open October at Brandeis.exe. The first preparation takes a little while.
+03   Click inside the view to hear the campus. Walk with W A S D and drag to look.
+
+T    Take a guided walk. Use W A S D to leave it.
+M    Open the campus map. Try Usen Castle, then find Chum’s.
+L    Change seasons. You can keep walking while winter is prepared.
+F    Full screen. Escape releases the pointer or closes a menu.
+H    Hide or show the controls. Settings also offers a language switch.
+Q    Keep a brisk pace. Hold Shift for three seconds for the same effect.
+     A standard gamepad also works. Centre both sticks after connecting.
+
+Windows x64, modern graphics drivers, hardware WebGL 2 and adequate memory
+are required. No account, browser installation or internet connection is needed.
+Try a smaller window or the Balanced setting on slower hardware.
+Keep the extracted folder intact. Close the window to end the walk.
+For an optional full data check from PowerShell use
+    (Start-Process '.\October at Brandeis.exe' -ArgumentList '--check' -Wait -PassThru).ExitCode
+A result of 0 means that every entry in the campus pack matched the release index.
+If Windows blocks the unsigned launcher, check the provenance and release hashes
+or use the browser edition. Avoid disabling security protections.
+
+独立校园漫游  ·  2016 年，马萨诸塞州沃尔瑟姆
+完整解压到本地，保留启动器旁边的 Runtime 文件夹。双击 October at Brandeis.exe。
+初次准备需要一些时间。进入后单击画面开启声音，WASD 行走，拖动环视。
+T 自动漫游，M 地图，L 切换季节，F 全屏，H 隐藏界面，Q 快走保持。
+支持标准手柄，连接后松开按键并让摇杆回中。设置里可切换中文和英文。
+初次进入冬夜会准备额外资源，此时仍可行走。关闭窗口即可退出。
+如遇卡顿，先缩小窗口或选择流畅画质。程序未签名，请先核对来源与校验值。
+
+Unofficial, noncommercial, and independent of Brandeis University.
+本项目与布兰迪斯大学没有隶属、赞助或认可关系。
+See Notices for credits, asset terms and the procedure for corrections.

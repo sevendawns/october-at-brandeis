@@ -1,0 +1,31 @@
+OCTOBER AT BRANDEIS
+Offline browser edition  |  2016, Waltham, Massachusetts
+
+Extract everything first. This edition requires a supported Node.js release
+(22.14 or newer, 24 recommended) and a desktop browser with hardware WebGL 2.
+No npm install, Python, Blender or network connection is needed to run the walk.
+
+In this folder run
+    node tools/serve.mjs --open
+
+If the browser does not open, visit the printed 127.0.0.1 address.
+Keep this terminal open. Press Ctrl+C after closing the tab to stop the server.
+Do not open index.html directly. Use --night or --lang zh for a different start.
+To verify all campus data, run
+    node tools/assets.mjs verify
+
+Click to enable sound. W A S D to walk. Drag to look. T for a guided walk.
+M opens the map. L changes season. H hides the interface. F toggles fullscreen.
+Shift for a brisk pace. Q latches the pace. Connect a standard gamepad and
+centre both sticks. Change language or quality in Settings.
+
+浏览器离线版
+完整解压后，在此目录使用 Node.js 22.14 以上版本，建议 24。
+运行 node tools/serve.mjs --open 打开校园，保持终端开启。
+如果没有自动打开，请用浏览器访问终端所显示的网址。用 Ctrl+C 停止服务。
+单击画面开启声音，WASD 行走，拖动环视，T 自动漫游，M 地图，L 切换季节。
+设置里可切换中文和英文。若遇卡顿，先缩小窗口或选择流畅画质。
+
+Unofficial, noncommercial, and independent of Brandeis University.
+本项目与布兰迪斯大学没有隶属、赞助或认可关系。
+See Notices for credits, asset terms and the procedure for corrections.

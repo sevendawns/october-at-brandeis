@@ -1,0 +1,38 @@
+name: Player or rendering bug
+description: Tell us where the walk went wrong. 欢迎用中文描述。
+title: "[Walk] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Reports are public. Remove personal details, paths, tokens, browser profiles and unrelated windows. A short description is usually sufficient.
+  - type: input
+    id: release
+    attributes:
+      label: Release and player
+      placeholder: 1.0.0-rc.1, browser ZIP or Windows x64
+    validations:
+      required: true
+  - type: textarea
+    id: route
+    attributes:
+      label: Starting place, season and route
+      description: Include the input device, first arrival or repeat visit, and how to reproduce the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What happened and what you expected
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Environment
+      description: OS family, browser and version, GPU model if known, resolution and quality preset.
+  - type: textarea
+    id: signal
+    attributes:
+      label: Optional redacted error or timing
+      description: Share a short relevant message. Leave full system reports and logs out.

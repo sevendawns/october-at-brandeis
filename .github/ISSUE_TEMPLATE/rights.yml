@@ -1,0 +1,25 @@
+name: Rights, credit or removal request
+description: Flag a specific work, notice or resource for review. 权利、署名或移除请求。
+title: "[Rights] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This form is public. Do not include proof of identity, addresses, confidential records or personal contact details. If necessary, simply request a private channel below. See DISCLAIMER.md for the review process.
+  - type: dropdown
+    id: action
+    attributes:
+      label: Requested next step
+      options:
+        - Arrange a private channel
+        - Correct a credit or link
+        - Review permission or depiction
+        - Withhold or remove specific material
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: work
+    attributes:
+      label: Optional public description
+      description: If appropriate, identify the work, release, file or place and the outcome requested. A public reference link can help.

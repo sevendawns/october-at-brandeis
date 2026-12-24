@@ -1,0 +1,14 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.png binary
+*.jpg binary
+*.webp binary
+*.mp4 binary
+*.ico binary
+*.gz binary
+*.pak binary
+*.gif binary
+*.glb binary
+# Preserve the two reference files byte-for-byte, including CRLF and a final empty line.
+web/entrance.js -text whitespace=cr-at-eol
+web/districts.js whitespace=-blank-at-eof

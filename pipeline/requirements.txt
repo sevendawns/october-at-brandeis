@@ -1,0 +1,8 @@
+# Optional survey & authoring environment. The desktop and web apps do not import these.
+numpy>=2.0,<3
+scipy>=1.14,<2
+pyproj>=3.6,<4
+shapely>=2.0,<3
+mapbox-earcut>=1.0.2,<3
+astral==3.2
+tzdata>=2024.1

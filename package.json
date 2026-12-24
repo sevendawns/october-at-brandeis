@@ -1,0 +1,26 @@
+{
+  "name": "october-at-brandeis",
+  "version": "1.0.0-rc.1",
+  "private": true,
+  "description": "Explore a reconstructed 2016 campus in two seasons. WebGL 2, survey data and procedural landscapes.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "start": "node tools/serve.mjs --open",
+    "serve": "node tools/serve.mjs",
+    "assets": "node tools/assets.mjs install",
+    "verify": "node tools/assets.mjs verify",
+    "unpack": "node tools/assets.mjs unpack",
+    "test": "node --test tests/*.test.mjs",
+    "sample": "node tools/serve.mjs --sample --open",
+    "smoke": "node qa/walk.mjs",
+    "audit": "node tools/audit.mjs",
+    "package": "python tools/bundle.py"
+  },
+  "devDependencies": {
+    "playwright-core": "1.56.1"
+  }
+}

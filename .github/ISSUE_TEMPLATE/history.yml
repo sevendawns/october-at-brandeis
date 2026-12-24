@@ -1,0 +1,28 @@
+name: Historical observation
+description: Help date a building, path, sign or landscape feature. 欢迎补充年代线索。
+title: "[History] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Reports are public. Link to a public record where possible. Please leave private photos, personal histories and scans out of this issue.
+  - type: input
+    id: place
+    attributes:
+      label: Landmark and direction of approach
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: What seems different from 2016?
+      description: Which part is visible in the reconstruction, and which part would you change?
+    validations:
+      required: true
+  - type: textarea
+    id: date
+    attributes:
+      label: Date, confidence and evidence
+      description: An approximate date is useful. Distinguish a recollection from a dated source. A public URL is welcome.
+    validations:
+      required: true

@@ -1,0 +1,21 @@
+Brandeis University · Autumn setting in the chapel area
+Landscape reconstruction and inference for 24 October 2016
+
+Data were provided by the USA National Phenology Network and the many participants who contribute to its Nature’s Notebook program.
+USA National Phenology Network. 2026. Plant and Animal Phenology Data. Data type: Status and Intensity. 10/17/2016–10/31/2016. USA-NPN, Tucson, Arizona, USA. Data set accessed 12/15/2026 at https://doi.org/10.5066/F78S4N1V
+https://www.usanpn.org/about/terms • CC BY 4.0 • https://creativecommons.org/licenses/by/4.0/
+
+Brandeis University partner network 369, selected plant status and intensity records.
+Aggregated by observation day and individual, descriptive subsampling, bin midpoint
+statistics and artist-assigned color and crown-density variation. Observing stations
+do not locate the modeled trees. Numerical data were transformed. No endorsement implied.
+https://www.brandeis.edu/environmental/citizen-science/citizen-science-on-campus/phenology.html
+
+Contains modified Copernicus Sentinel data 2016.
+https://cds.climate.copernicus.eu/licences/ec-sentinel
+Landsat imagery courtesy of the U.S. Geological Survey.
+https://www.usgs.gov/landsat-missions/landsat-collection-2-level-2-science-products
+Public Level 2 scientific data via https://planetarycomputer.microsoft.com/
+Limited spatial subsets, cloud/quality screening, vegetation and color indices, aggregated
+seasonal context. No satellite pictures are displayed in the scene. No personal observations
+or individual coordinates are distributed here.

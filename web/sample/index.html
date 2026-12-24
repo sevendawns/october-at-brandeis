@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3f0e8">
+<title>The missing peak · October at Brandeis</title>
+<link rel="icon" href="/leaf.svg">
+<link rel="stylesheet" href="/sample/study.css">
+<script type="importmap">{"imports":{"three":"/vendor/build/three.module.min.js","three/addons/":"/vendor/"}}</script>
+</head>
+<body>
+<header>
+  <div class="mast"><img alt="" src="/leaf.svg" width="32" height="32">October at Brandeis</div>
+  <span class="small">Field study &nbsp; / &nbsp; 01</span>
+</header>
+<main>
+  <section>
+    <div class="small accent">Survey methods &nbsp;·&nbsp; Roofs</div>
+    <h1>The missing<br> peak</h1>
+    <p>A laser can miss the tip of a turret. What happens if we fit a cone to the slope instead of stopping at the highest return?</p>
+    <div class="seg" role="group" aria-label="View">
+      <button data-view="gate" aria-pressed="true">Gate</button>
+      <button data-view="fit" aria-pressed="false">Cone fit</button>
+      <button data-view="scan" aria-pressed="false">Returns</button>
+    </div>
+    <dl>
+      <div><dt><i class="dot"></i>Highest return</dt><dd id="high">…</dd></div>
+      <div><dt><i class="diamond"></i>Fitted apex</dt><dd id="peak">…</dd></div>
+      <div><dt>Height recovered</dt><dd id="delta">…</dd></div>
+      <div><dt>Median absolute residual</dt><dd id="med">…</dd></div>
+    </dl>
+    <p class="note"><strong>Synthetic example.</strong> These 26 returns illustrate a problem encountered at Usen Castle. The model is a teaching cutaway. Heights share a local ground reference.</p>
+  </section>
+  <div id="stage">
+    <div class="label small" id="label">Building the study…</div>
+    <div id="actions">
+      <button id="season" aria-label="Toggle winter" aria-pressed="false">Winter</button>
+      <button id="home" aria-label="Reset viewpoint">Reset view</button>
+    </div>
+    <span id="top" class="tag" hidden></span><span id="hit" class="tag" hidden></span>
+    <div class="hint">Drag to orbit &nbsp; · &nbsp; Scroll to zoom &nbsp; · &nbsp; 1 / 2 / 3 to compare</div>
+  </div>
+</main>
+<footer><span>Independent campus reconstruction</span><span>Local ENU &nbsp; / &nbsp; metres</span></footer>
+<script type="module" src="/sample/study.js"></script>
+</body>
+</html>

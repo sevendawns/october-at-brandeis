@@ -1,0 +1,24 @@
+#include <windows.h>
+1 ICON "leaf.ico"
+1 VERSIONINFO
+ FILEVERSION 1,0,0,1
+ PRODUCTVERSION 1,0,0,1
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE VFT_APP
+BEGIN
+ BLOCK "StringFileInfo"
+ BEGIN
+  BLOCK "040904B0"
+  BEGIN
+   VALUE "FileDescription", "October at Brandeis"
+   VALUE "FileVersion", "1.0.0-rc.1"
+   VALUE "ProductName", "October at Brandeis"
+   VALUE "ProductVersion", "1.0.0-rc.1"
+   VALUE "LegalCopyright", "Copyright 2026 October at Brandeis contributors"
+  END
+ END
+ BLOCK "VarFileInfo"
+ BEGIN
+   VALUE "Translation", 0x0409, 1200
+ END
+END
